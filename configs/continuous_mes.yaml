@@ -1,0 +1,54 @@
+version: 1
+experiment:
+  name: MES continuous multi-year zero-cost baseline
+  tags: [continuous, mes, multi-year, zero-cost]
+strategy:
+  name: orb_vwap
+  parameters:
+    fixed_stop_points: 7
+    risk_reward_multiple: 2.5
+    max_entries_per_day: 2
+  filters:
+    use_fixed_point_stop: true
+data:
+  source: folder
+  folder: input
+  pattern: "MES *.Last.txt"
+  source_timezone: UTC
+  target_timezone: America/New_York
+  timestamps_are_bar_end: true
+  source_bar_interval: 1min
+  interval: 1min
+  back_adjust: true
+  exclude_incomplete_rth_sessions: true
+  expected_rth_bars: 390
+execution:
+  fill_model: next_bar_open
+  intrabar_priority: stop
+  commission_per_order: 0
+  # Initial research baseline: isolate strategy behavior before adding costs.
+  commission_per_contract: 0
+  spread: 0
+  slippage: 0
+  tick_size: 0.25
+  point_multiplier: 5
+  whole_contracts: true
+  close_open_position_at_end: false
+risk:
+  initial_balance: 25000
+  sizing_mode: fixed
+  risk_per_trade_pct: 0.25
+  fixed_quantity: 3
+  max_risk_per_trade: 250
+  max_daily_loss: 250
+  # Research run: measure full-period drawdown instead of halting and censoring
+  # all later years. Live/prop-firm survival is evaluated separately.
+  max_drawdown: null
+  max_trades_per_day: 2
+  # Two trades are possible after a win; a first-trade loss stops the session.
+  max_consecutive_losses_per_day: 1
+output:
+  latest_dir: output
+  experiments_dir: experiments
+  save_market_data: false
+  save_chart: false

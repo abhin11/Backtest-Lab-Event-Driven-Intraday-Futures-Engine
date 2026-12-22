@@ -1,0 +1,66 @@
+version: 1
+experiment:
+  name: Nifty 50 ORB Retest (IST)
+  tags: [nifty, nse, baseline]
+strategy:
+  name: orb_retest
+  parameters:
+    opening_range_minutes: 15
+    session_start: "09:15"
+    session_end: "15:30"
+    confirmation_bars: 1
+    retest_timeout_minutes: 90
+    retest_tolerance: 5.0
+    stop_buffer: 2.0
+    risk_reward_multiple: 1.5
+    max_entries_per_day: 2
+    trade_long: true
+    trade_short: true
+    entry_cutoff: "15:00"
+    force_flat_time: "15:20"
+  filters:
+    use_confirmation_filter: true
+    use_retest_filter: true
+    use_entry_cutoff_filter: true
+    use_opening_range_filter: false
+data:
+  source: file
+  path: input/nifty/NIFTY50_2023_2026_ist.parquet
+  format: auto
+  timestamp_column: timestamp
+  source_timezone: Asia/Kolkata
+  target_timezone: Asia/Kolkata
+  timestamps_are_bar_end: false
+  source_bar_interval: 1min
+  interval: 1min
+  yfinance:
+    ticker: "^NSEI"
+    period: 60d
+    interval: 5m
+    prepost: false
+execution:
+  fill_model: next_bar_open
+  intrabar_priority: stop
+  commission_per_order: 0.0
+  commission_per_contract: 0.0
+  spread: 0.0
+  slippage: 0.0
+  tick_size: 0.05
+  point_multiplier: 1.0
+  whole_contracts: true
+  close_open_position_at_end: false
+risk:
+  initial_balance: 100000
+  sizing_mode: fixed
+  risk_per_trade_pct: 0.25
+  fixed_quantity: 1
+  max_risk_per_trade: null
+  max_daily_loss: null
+  max_drawdown: null
+  max_trades_per_day: 2
+  max_consecutive_losses_per_day: 1
+output:
+  latest_dir: output
+  experiments_dir: experiments
+  save_market_data: false
+  save_chart: true

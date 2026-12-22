@@ -1,0 +1,6 @@
+# NinjaTrader exports are the only new-data source for this research log.
+# The existing recorded MES files use UTC timestamps at each one-minute bar's close.
+export_folder: input/daily_exports
+source_timezone: UTC
+timestamps_are_bar_end: true
+source_bar_interval: 1min

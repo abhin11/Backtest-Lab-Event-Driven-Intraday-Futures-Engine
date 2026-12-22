@@ -1,0 +1,49 @@
+version: 1
+experiment:
+  name: ORB VWAP baseline
+  tags: [baseline]
+strategy:
+  name: orb_vwap
+  parameters: {}
+  filters: {}
+data:
+  source: file
+  path: input/MES 12-26.Last.txt
+  format: auto
+  timestamp_column: timestamp
+  source_timezone: UTC
+  target_timezone: America/New_York
+  timestamps_are_bar_end: true
+  source_bar_interval: 1min
+  interval: 1min
+  yfinance:
+    ticker: MES=F
+    period: 60d
+    interval: 5m
+    prepost: false
+execution:
+  fill_model: next_bar_open
+  intrabar_priority: stop
+  commission_per_order: 0.0
+  commission_per_contract: 0.0
+  spread: 0.0
+  slippage: 0.0
+  tick_size: 0.25
+  point_multiplier: 5.0
+  whole_contracts: true
+  close_open_position_at_end: false
+risk:
+  initial_balance: 25000
+  sizing_mode: fixed
+  risk_per_trade_pct: 0.25
+  fixed_quantity: 3
+  max_risk_per_trade: 100
+  max_daily_loss: 300
+  max_drawdown: 5000
+  max_trades_per_day: 2
+  max_consecutive_losses_per_day: 1
+output:
+  latest_dir: output
+  experiments_dir: experiments
+  save_market_data: false
+  save_chart: true

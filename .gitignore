@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments and editor files
+.venv/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Runtime data and generated reports
+input/
+output/
+.artifact-runtime/
+experiments/
+*.log
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Keep Streamlit settings but never commit secrets
+.streamlit/secrets.toml
+
+# Local secrets, databases, and user/AI strategy drafts
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+custom_strategies/
+configs/custom_*.yaml

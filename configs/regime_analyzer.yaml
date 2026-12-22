@@ -1,0 +1,76 @@
+version: 1
+experiment:
+  name: Opening market regime analysis
+  tags: [regime, analyzer, 1-minute]
+strategy:
+  name: regime_analyzer
+  parameters:
+    session_start: "09:30"
+    classification_time: "10:00"
+    session_end: "16:00"
+    history_sessions: 20
+    or_expansion_threshold: 1.10
+    exceptional_or_threshold: 1.20
+    directional_efficiency_threshold: 0.55
+    choppy_efficiency_threshold: 0.30
+    rvol_threshold: 1.10
+    vwap_slope_trend_threshold: 0.25
+    vwap_slope_flat_threshold: 0.10
+    close_location_high: 0.80
+    close_location_low: 0.20
+    directional_crossings_max: 1
+    choppy_crossings_min: 3
+    directional_score_min: 4
+    atr_period: 14
+  filters:
+    use_or_expansion_score: true
+    use_efficiency_score: true
+    use_rvol_score: true
+    use_vwap_slope_score: true
+    use_close_location_score: true
+    use_vwap_crossings_score: true
+    use_mean_efficiency_filter: true
+    use_mean_vwap_slope_filter: true
+    use_mean_crossings_filter: true
+    use_volatile_chop_override: true
+data:
+  source: file
+  path: input/MES 12-26.Last.txt
+  format: auto
+  timestamp_column: timestamp
+  source_timezone: UTC
+  target_timezone: America/New_York
+  timestamps_are_bar_end: true
+  source_bar_interval: 1min
+  interval: 1min
+  yfinance:
+    ticker: MES=F
+    period: 7d
+    interval: 1m
+    prepost: false
+execution:
+  fill_model: next_bar_open
+  intrabar_priority: stop
+  commission_per_order: 0
+  commission_per_contract: 0
+  spread: 0
+  slippage: 0
+  tick_size: 0.25
+  point_multiplier: 5
+  whole_contracts: true
+  close_open_position_at_end: false
+risk:
+  initial_balance: 25000
+  sizing_mode: fixed
+  risk_per_trade_pct: 0.25
+  fixed_quantity: 1
+  max_risk_per_trade: 62.5
+  max_daily_loss: 300
+  max_drawdown: 5000
+  max_trades_per_day: 1
+  max_consecutive_losses_per_day: 1
+output:
+  latest_dir: output
+  experiments_dir: experiments
+  save_market_data: false
+  save_chart: false

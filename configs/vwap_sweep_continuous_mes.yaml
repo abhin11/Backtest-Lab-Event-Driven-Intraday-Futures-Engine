@@ -1,0 +1,54 @@
+version: 1
+experiment:
+  name: VWAP sweep and pullback - continuous MES 2022-2026
+  tags: [mes, continuous, vwap-sweep, 1-minute]
+strategy:
+  name: vwap_sweep
+  parameters:
+    opening_range_minutes: 15
+    max_entries_per_day: 2
+    max_risk_dollars: 100.0
+    point_value: 5.0
+    tick_size: 0.25
+  filters:
+    use_sweep_setup: true
+    use_trend_pullback_setup: true
+    use_breakeven: true
+    use_speed_exit: true
+    use_trailing_stop: true
+data:
+  source: folder
+  folder: input
+  pattern: "MES *.Last.txt"
+  source_timezone: UTC
+  target_timezone: America/New_York
+  timestamps_are_bar_end: true
+  source_bar_interval: 1min
+  interval: 1min
+  back_adjust: true
+  exclude_incomplete_rth_sessions: true
+  expected_rth_bars: 390
+execution:
+  fill_model: next_bar_open
+  intrabar_priority: stop
+  commission_per_order: 0.0
+  commission_per_contract: 0.62
+  slippage: 0.25
+  spread: 0.0
+  tick_size: 0.25
+  point_multiplier: 5.0
+  whole_contracts: true
+risk:
+  initial_balance: 25000.0
+  sizing_mode: fixed
+  fixed_quantity: 2
+  max_risk_per_trade: 100.0
+  max_daily_loss: 250.0
+  max_drawdown: null
+  max_trades_per_day: 2
+  max_consecutive_losses_per_day: 1
+output:
+  latest_dir: output
+  experiments_dir: experiments
+  save_market_data: false
+  save_chart: false

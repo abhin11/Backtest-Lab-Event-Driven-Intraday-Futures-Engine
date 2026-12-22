@@ -1,0 +1,76 @@
+version: 1
+experiment:
+  name: Choppy market mean reversion - Yahoo MES 60d 5m
+  tags: [mean-reversion, yfinance, 5-minute]
+strategy:
+  name: mean_reversion
+  parameters:
+    setup: both
+    adx_period: 14
+    choppiness_period: 14
+    rolling_range_bars: 30
+    adx_max: 20
+    choppiness_min: 55
+    vwap_slope_lookback: 6
+    vwap_flat_max_points: 2.0
+    deviation: 2.0
+    swing_lookback: 5
+    stop_buffer_ticks: 1
+    tick_size: 0.25
+    fixed_stop_points: 7
+    fixed_stop_r_multiple: 2.5
+    session_start: "09:30"
+    session_end: "16:00"
+    entry_cutoff: "15:30"
+    force_flat_time: "15:55"
+    max_entries_per_day: 4
+    trade_long: true
+    trade_short: true
+    quantity: null
+  filters:
+    use_adx_filter: true
+    use_choppiness_filter: true
+    use_flat_vwap_filter: true
+    use_range_boundary_setup: true
+    use_vwap_deviation_setup: true
+    use_fixed_point_stop: false
+    use_fixed_point_target: false
+data:
+  source: yfinance
+  path: input/MES 12-26.Last.txt
+  format: auto
+  timestamp_column: timestamp
+  source_timezone: UTC
+  target_timezone: America/New_York
+  interval: 5min
+  yfinance:
+    ticker: MES=F
+    period: 60d
+    interval: 5m
+    prepost: false
+execution:
+  fill_model: next_bar_open
+  intrabar_priority: stop
+  commission_per_order: 0
+  commission_per_contract: 0.62
+  spread: 0
+  slippage: 0.25
+  tick_size: 0.25
+  point_multiplier: 5
+  whole_contracts: true
+  close_open_position_at_end: false
+risk:
+  initial_balance: 25000
+  sizing_mode: percent
+  risk_per_trade_pct: 0.25
+  fixed_quantity: null
+  max_risk_per_trade: 62.5
+  max_daily_loss: 300
+  max_drawdown: 5000
+  max_trades_per_day: 4
+  max_consecutive_losses_per_day: 2
+output:
+  latest_dir: output
+  experiments_dir: experiments
+  save_market_data: false
+  save_chart: true

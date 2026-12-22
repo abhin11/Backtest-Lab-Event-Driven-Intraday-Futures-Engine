@@ -1,0 +1,46 @@
+version: 1
+experiment:
+  name: MES continuous multi-year regime analysis
+  tags: [continuous, mes, multi-year, regime]
+strategy:
+  name: regime_analyzer
+  parameters: {}
+  filters: {}
+data:
+  source: folder
+  folder: input
+  pattern: "MES *.Last.txt"
+  source_timezone: UTC
+  target_timezone: America/New_York
+  timestamps_are_bar_end: true
+  source_bar_interval: 1min
+  interval: 1min
+  back_adjust: true
+  exclude_incomplete_rth_sessions: true
+  expected_rth_bars: 390
+execution:
+  fill_model: next_bar_open
+  intrabar_priority: stop
+  commission_per_order: 0
+  commission_per_contract: 0.62
+  spread: 0
+  slippage: 0.25
+  tick_size: 0.25
+  point_multiplier: 5
+  whole_contracts: true
+  close_open_position_at_end: false
+risk:
+  initial_balance: 25000
+  sizing_mode: fixed
+  risk_per_trade_pct: 0.25
+  fixed_quantity: 3
+  max_risk_per_trade: 250
+  max_daily_loss: 250
+  max_drawdown: 5000
+  max_trades_per_day: 2
+  max_consecutive_losses_per_day: 2
+output:
+  latest_dir: output
+  experiments_dir: experiments
+  save_market_data: false
+  save_chart: false
